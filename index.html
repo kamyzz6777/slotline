@@ -229,7 +229,7 @@ button,.btn{transition:transform .12s,background .2s}button:active:not(:disabled
 /* ---- Seller settings: paste your Stripe Payment Links here ---- */
 const PAY={month:"",year:"",setup:""};
 const SALT="slotline-2026";
-const CONTACT="randomhorros@gmail.com";
+const CONTACT="random.horros@gmail.com";
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -348,7 +348,8 @@ if(!fromHash){
  $("#c-reb").addEventListener("click",e=>copy($("#t-reb").value,e.currentTarget));
  $("#open-btn").addEventListener("click",()=>{window.open(link(),"_blank")||(location.href=link())});
  $("#poster-btn").addEventListener("click",()=>{$("#p-n").textContent=cfg.n;$("#p-u").textContent=cfg.n+" · "+(cfg.p||"");$("#qr2").innerHTML="";if(window.QRCode)new QRCode($("#qr2"),{text:link(),width:640,height:640,correctLevel:QRCode.CorrectLevel.L});try{window.print()}catch(e){}});
- document.querySelectorAll(".pay").forEach(a=>{const u=PAY[a.dataset.k];if(u)a.href=u;else a.addEventListener("click",e=>{e.preventDefault();$("#pay-note").textContent="Online checkout is coming soon. Email "+CONTACT+" and we'll get you set up today."})});
+ const PLAN={month:"Slotline Pro monthly ($12/month)",year:"Slotline Pro yearly ($99/year)",setup:"Slotline Done-for-you setup ($49)"};
+document.querySelectorAll(".pay").forEach(a=>{const u=PAY[a.dataset.k];if(u){a.href=u;a.target="_blank";a.rel="noopener"}else{a.href="mailto:"+CONTACT+"?subject="+encodeURIComponent("I'd like "+PLAN[a.dataset.k])+"&body="+encodeURIComponent("Hi Kamran,\n\nI'd like "+PLAN[a.dataset.k]+".\n\nBusiness name:\nPhone:\n");a.addEventListener("click",()=>{$("#pay-note").textContent="Your email app should open now. If it doesn't, email "+CONTACT+" and you'll be set up today."})}});
 }
 /* effects */
 const hh=$("#hero-h");if(hh){let i=0;const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement("span");w.className="w";const s=document.createElement("span");s.style.setProperty("--i",i++);s.textContent=t;w.append(s);f.append(w)});n.replaceWith(f)}else[...n.childNodes].forEach(wrap)};[...hh.childNodes].forEach(wrap)}
