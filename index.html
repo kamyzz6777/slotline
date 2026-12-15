@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slotline booking links</title>
+<meta name="claude:search" content="A booking-link builder for barbers, salons, dentists and other appointment businesses. The owner enters services, prices and opening hours and gets a shareable booking page and QR code; clients pick a time and send the request by WhatsApp, text or email. Includes Free and Pro plans, like a lightweight Booksy or Calendly for small shops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6672,#9aa6b2);--line:light-dark(#e3e7ec,#26303a);--card:light-dark(#f6f7f9,#171d24);--y:#ffd84a;--acc:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px}
+h3{margin:0 0 6px;font-size:18px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{font-weight:800;font-size:20px;display:flex;gap:8px;align-items:center}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--y);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px 5px;border-top:3px solid #101418;border-bottom:3px solid #101418}
+nav a{margin-left:18px;text-decoration:none;font-weight:600;color:var(--mut)}
+.hero{padding:44px 0 28px}
+.hero p{max-width:640px;color:var(--mut);font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding-bottom:48px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:16px;padding:20px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.y{background:var(--y);color:#101418}
+button:disabled{opacity:.45;cursor:not-allowed}
+.svc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;margin-top:8px}
+.svc button{padding:0}
+.hours{display:grid;grid-template-columns:56px 70px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.hours input[type=checkbox]{width:22px;min-height:22px}
+.small{font-size:13px;color:var(--mut)}
+.out{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.out input{flex:1 1 240px}
+.phone{border:10px solid var(--ink);border-radius:34px;max-width:390px;margin:0 auto;overflow:hidden;background:var(--bg);position:sticky;top:16px}
+.bk{padding:20px}
+.bk .top{background:var(--acc);color:#fff;margin:-20px -20px 16px;padding:22px 20px}
+.bk .top h2{color:inherit;font-size:26px}
+.bk .top p{margin:0;opacity:.85;font-size:14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--card);color:var(--ink);border:2px solid transparent;font-weight:600}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--bg)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days button{flex:none;width:62px;scroll-snap-align:start;background:var(--card);color:var(--ink);border:2px solid transparent;line-height:1.2;padding:8px 4px}
+.days button[aria-pressed=true]{border-color:var(--acc)}
+.days small{display:block;font-weight:600;font-size:13px;color:var(--mut)}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.times button{background:var(--card);color:var(--ink);border:2px solid transparent;padding:6px}
+.times button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.step{font-weight:700;margin:18px 0 8px}
+.send{display:grid;gap:8px;margin-top:12px}
+.send a{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:10px;padding:12px;background:var(--acc);color:#fff}
+.send a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.badge{text-align:center;font-size:13px;color:var(--mut);margin-top:16px}
+.done{background:var(--y);color:#101418;border-radius:12px;padding:12px;font-weight:600;margin-top:12px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.plan.hl{border:2px solid var(--ink)}
+.price{font-size:44px;font-weight:800;line-height:1}
+.price span{font-size:16px;font-weight:600;color:var(--mut)}
+.plan ul{margin:6px 0 12px;padding-left:20px;flex:1}
+.plan .slab{background:var(--y);color:#101418;border-radius:8px;padding:2px 8px;font-weight:700;align-self:start;font-size:13px}
+section.band{border-top:1px solid var(--line);padding:44px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps div{background:var(--card);border-radius:14px;padding:18px}
+.steps b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#101418;margin-bottom:8px}
+#qr{background:#fff;padding:12px;border-radius:12px;display:inline-block;margin-top:10px}
+#qr img,#qr canvas{display:block;width:160px;height:160px}
+.lock{font-size:12px;font-weight:700;background:var(--y);color:#101418;border-radius:6px;padding:1px 6px;margin-left:6px}
+.msgs textarea{min-height:84px;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+.booking-only header,.booking-only .hero,.booking-only .grid>.panel,.booking-only .grid>div>p.small,.booking-only section.band,.booking-only footer{display:none}
+.booking-only .grid{display:block;padding:0}.booking-only .phone{border:0;border-radius:0;max-width:520px;position:static}
+@media print{header,.builder .panel,section.band,footer,.phone{display:none}#poster{display:block!important}}
+#poster{display:none;text-align:center;padding:40px;font-family:Manrope,sans-serif;color:#101418}
+#poster h1{font-size:54px}#poster #qr2 img,#poster #qr2 canvas{width:320px;height:320px;margin:20px auto}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo"><i></i>Slotline</div><nav><a href="#how">How it works</a><a href="#pricing">Pricing</a></nav></div></header>
+
+<main>
+<div class="builder">
+ <div class="wrap hero">
+  <h1>Your booking link, ready in two minutes</h1>
+  <p>Clients pick a service and a free time, then send you the request on WhatsApp, by text or by email. There's no app to install and no fee on any booking. Built for barbers, stylists, nail techs, dentists and anyone who works by appointment.</p>
+ </div>
+ <div class="wrap grid">
+  <div class="panel">
+   <p class="small">Filled in with a sample shop. Replace it with your own details.</p>
+   <h3>Your business</h3>
+   <label for="f-n">Business name</label><input id="f-n">
+   <div class="row">
+    <div><label for="f-k">Type</label><select id="f-k"><option>Barbershop</option><option>Hair salon</option><option>Nail studio</option><option>Beauty &amp; lashes</option><option>Dental practice</option><option>Massage &amp; spa</option><option>Tattoo studio</option><option>Other</option></select></div>
+    <div><label for="f-c">Currency</label><select id="f-c"><option value="$">$</option><option value="£">£</option><option value="€">€</option><option value="₹">₹</option><option value="₦">₦</option><option value="R">R</option><option value="">None</option></select></div>
+   </div>
+   <label for="f-a">Address</label><input id="f-a">
+   <div class="row">
+    <div><label for="f-p">Mobile number (with country code)</label><input id="f-p" inputmode="tel" placeholder="+1 555 010 0000"></div>
+    <div><label for="f-e">Email (optional)</label><input id="f-e" type="email"></div>
+   </div>
+   <label><input type="checkbox" id="f-w" style="width:auto;min-height:0;margin-right:6px">I use WhatsApp on this number</label>
+
+   <h3 style="margin-top:22px">Services</h3>
+   <div class="small">Name, minutes, price</div>
+   <div id="svcs"></div>
+   <button class="ghost" id="add-svc" style="margin-top:8px">Add service</button>
+   <div class="small" id="svc-note"></div>
+
+   <h3 style="margin-top:22px">Opening hours</h3>
+   <div id="hours"></div>
+   <div class="row">
+    <div><label for="f-i">Time between slots</label><select id="f-i"><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></div>
+    <div><label for="f-d">Bookable ahead</label><select id="f-d"><option value="7">1 week</option><option value="14">2 weeks</option><option value="30">30 days</option></select></div>
+   </div>
+   <label for="f-m">Note for clients (optional)</label><input id="f-m" placeholder="Please arrive 5 minutes early">
+
+   <h3 style="margin-top:22px">Pro look <span class="lock" id="pro-tag">PRO</span></h3>
+   <div class="row">
+    <div><label for="f-col">Brand colour</label><input id="f-col" type="color" value="#101418"></div>
+    <div><label for="f-lic">Pro code</label><input id="f-lic" placeholder="SL-XXXX-XXXX"></div>
+   </div>
+   <div class="small" id="lic-msg">Don't have a code? <a href="#pricing">Get Pro</a>.</div>
+
+   <h3 style="margin-top:22px">Your link</h3>
+   <div class="out"><input id="link" readonly aria-label="Booking link"><button class="y" id="copy">Copy link</button></div>
+   <div class="small">Put it in your Instagram bio, your Google Business profile and your WhatsApp status. Your details are saved inside the link itself, so there's no account to make.</div>
+   <div id="qr" aria-label="QR code for booking link"></div>
+   <div class="out"><button class="ghost" id="poster-btn">Print QR poster <span class="lock">PRO</span></button><button class="ghost" id="open-btn">Open booking page</button></div>
+
+   <div class="msgs">
+    <h3 style="margin-top:22px">Reminder and rebooking texts <span class="lock">PRO</span></h3>
+    <div class="small">Copy and send these. One reminder the day before cuts no-shows.</div>
+    <textarea id="t-rem" readonly aria-label="Reminder text"></textarea>
+    <textarea id="t-reb" readonly aria-label="Rebooking text"></textarea>
+    <div class="out"><button class="ghost" id="c-rem">Copy reminder</button><button class="ghost" id="c-reb">Copy rebooking</button></div>
+   </div>
+  </div>
+
+  <div>
+   <div class="phone"><div class="bk" id="bk"></div></div>
+   <p class="small" style="text-align:center">Live preview: what your clients see</p>
+  </div>
+ </div>
+</div>
+
+<section class="band" id="how"><div class="wrap">
+ <h2>No-shows and DMs, sorted</h2>
+ <p class="small" style="margin-bottom:18px">How a booking works</p>
+ <div class="steps">
+  <div><b>1</b><h3>Client opens your link</h3>From your bio, a QR code on the mirror, or a text you send.</div>
+  <div><b>2</b><h3>Picks a service and a time</h3>They only see times inside your hours, and the slots fit the service length.</div>
+  <div><b>3</b><h3>Sends you a ready message</h3>The request comes through on WhatsApp, by text or by email, with their name and number. You confirm with one reply.</div>
+  <div><b>4</b><h3>Adds it to their calendar</h3>One tap saves the appointment to their phone, so fewer people forget.</div>
+ </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+ <h2>Pricing that pays for itself with one saved no-show</h2>
+ <p class="small" style="margin-bottom:18px">There's no fee on any booking, ever.</p>
+ <div class="plans">
+  <div class="plan"><h3>Free</h3><div class="price">$0</div><ul><li>Booking link and QR code</li><li>Up to 3 services</li><li>WhatsApp, text and email requests</li><li>Small "Made with Slotline" footer</li></ul><a href="#" class="small">Start above</a></div>
+  <div class="plan hl"><span class="slab">Most shops pick this</span><h3>Pro</h3><div class="price">$12<span>/month</span></div><div class="small">or $99 a year (2+ months free)</div><ul><li>Unlimited services</li><li>Your brand colour, no Slotline footer</li><li>Printable QR poster for your counter</li><li>Reminder and rebooking text templates</li></ul><a class="pay" data-k="month" href="#"><button style="width:100%">Get Pro monthly</button></a><a class="pay" data-k="year" href="#"><button class="ghost" style="width:100%">Get Pro yearly</button></a></div>
+  <div class="plan"><h3>Done for you</h3><div class="price">$49<span> once</span></div><ul><li>We set up everything for you</li><li>Services, prices and hours entered</li><li>Printed-ready QR poster</li><li>Includes 3 months of Pro</li></ul><a class="pay" data-k="setup" href="#"><button class="ghost" style="width:100%">Book setup</button></a></div>
+ </div>
+ <p class="small" id="pay-note"></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Slotline: booking links for appointment businesses.</div></footer>
+<div id="poster"><h1 id="p-n"></h1><p style="font-size:22px">Scan to book your appointment</p><div id="qr2"></div><p id="p-u" style="font-size:14px"></p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ---- Seller settings: paste your Stripe Payment Links here ---- */
+const PAY={month:"",year:"",setup:""};
+const SALT="slotline-2026";
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const hash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().padStart(4,"0").slice(-4)};
+const validLic=c=>{const m=/^SL-([A-Z0-9]{4})-([A-Z0-9]{4})$/.exec((c||"").trim().toUpperCase());return !!m&&hash(m[1]+SALT)===m[2]};
+
+const sample={n:"Sample Cuts Barbershop",k:"Barbershop",c:"$",a:"12 Main Street",p:"+15550100000",w:true,e:"",
+ s:[["Haircut",30,30],["Skin fade",45,38],["Beard trim",15,15]],
+ h:[null,["09:00","19:00"],["09:00","19:00"],["09:00","19:00"],["09:00","20:00"],["09:00","20:00"],["08:00","16:00"]],
+ i:30,d:14,m:"Please arrive 5 minutes early.",col:"#101418",lic:""};
+
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+
+let cfg;
+const fromHash=(()=>{const m=/^#b=(.+)$/.exec(location.hash);if(!m)return null;try{return dec(m[1])}catch(e){return null}})();
+if(fromHash){cfg=fromHash;document.body.classList.add("booking-only")}
+else{try{cfg=JSON.parse(localStorage.getItem("slotline-cfg"))}catch(e){}cfg=cfg||structuredClone(sample)}
+
+const isPro=()=>validLic(cfg.lic);
+const sel={svc:null,day:null,time:null};
+
+/* ---------- booking page ---------- */
+const money=v=>v===""||v==null?"":(cfg.c||"")+v;
+const toMin=t=>{const[a,b]=t.split(":").map(Number);return a*60+b};
+const fmtT=m=>{const h=Math.floor(m/60),mm=m%60,ap=h>=12?"PM":"AM";return((h+11)%12+1)+":"+String(mm).padStart(2,"0")+" "+ap};
+const dayList=()=>{const out=[],t=new Date();t.setHours(0,0,0,0);for(let i=0;i<(+cfg.d||14);i++){const d=new Date(t);d.setDate(t.getDate()+i);if(cfg.h[d.getDay()])out.push(d)}return out};
+const slots=d=>{const h=cfg.h[d.getDay()];if(!h||sel.svc==null)return[];const dur=+cfg.s[sel.svc][1]||30,st=+cfg.i||30;let o=toMin(h[0]),c=toMin(h[1]);const now=new Date(),isToday=d.toDateString()===now.toDateString(),nm=now.getHours()*60+now.getMinutes()+30;const out=[];for(let m=o;m+dur<=c;m+=st){if(isToday&&m<nm)continue;out.push(m)}return out};
+const services=()=>isPro()?cfg.s:cfg.s.slice(0,3);
+
+function msg(name,phone,note){const s=cfg.s[sel.svc],d=sel.day;return `Hi ${cfg.n}, I'd like to book: ${s[0]} on ${d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})} at ${fmtT(sel.time)}.\nName: ${name}\nPhone: ${phone}`+(note?`\nNote: ${note}`:"")}
+
+function ics(){const s=cfg.s[sel.svc],d=new Date(sel.day);d.setMinutes(sel.time);const e=new Date(d.getTime()+(+s[1]||30)*60000);const f=x=>`${x.getFullYear()}${String(x.getMonth()+1).padStart(2,"0")}${String(x.getDate()).padStart(2,"0")}T${String(x.getHours()).padStart(2,"0")}${String(x.getMinutes()).padStart(2,"0")}00`;
+ return URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Slotline//EN\r\nBEGIN:VEVENT\r\nUID:${Date.now()}@slotline\r\nDTSTAMP:${f(new Date())}\r\nDTSTART:${f(d)}\r\nDTEND:${f(e)}\r\nSUMMARY:${s[0]} at ${cfg.n}\r\nLOCATION:${(cfg.a||"").replace(/[,;]/g,"\\$&")}\r\nDESCRIPTION:Requested booking - wait for confirmation\r\nEND:VEVENT\r\nEND:VCALENDAR`],{type:"text/calendar"}))}
+
+function renderBk(){
+ const acc=isPro()&&cfg.col?cfg.col:"#101418";document.documentElement.style.setProperty("--acc",acc);
+ const sv=services();if(sel.svc!=null&&sel.svc>=sv.length)sel.svc=null;
+ const days=dayList();
+ let h=`<div class="top"><h2>${esc(cfg.n||"Your business")}</h2><p>${esc(cfg.k)}${cfg.a?" · "+esc(cfg.a):""}</p></div>`;
+ h+=`<div class="step">1. Choose a service</div><div class="opts">`+sv.map((s,i)=>`<button class="opt" data-s="${i}" aria-pressed="${sel.svc===i}"><span>${esc(s[0])}<br><small class="small">${esc(s[1])} min</small></span><span>${esc(money(s[2]))}</span></button>`).join("")+`</div>`;
+ if(sel.svc!=null){
+  h+=`<div class="step">2. Pick a day</div><div class="days">`+days.map((d,i)=>`<button data-d="${i}" aria-pressed="${sel.day&&d.toDateString()===sel.day.toDateString()}"><small>${DAYS[d.getDay()]}</small>${d.getDate()}<small>${d.toLocaleDateString(undefined,{month:"short"})}</small></button>`).join("")+`</div>`;
+  if(!days.length)h+=`<p class="small">No open days set.</p>`;
+ }
+ if(sel.day){const sl=slots(sel.day);h+=`<div class="step">3. Pick a time</div>`+(sl.length?`<div class="times">`+sl.map(m=>`<button data-t="${m}" aria-pressed="${sel.time===m}">${fmtT(m)}</button>`).join("")+`</div>`:`<p class="small">No times left on this day. Try another.</p>`)}
+ if(sel.time!=null){
+  h+=`<div class="step">4. Your details</div><label for="c-n">Your name</label><input id="c-n" autocomplete="name"><label for="c-p">Your phone</label><input id="c-p" inputmode="tel" autocomplete="tel"><label for="c-o">Anything we should know? (optional)</label><input id="c-o"><div class="send" id="send"></div>`;
+ }
+ if(cfg.m)h+=`<p class="small" style="margin-top:14px">${esc(cfg.m)}</p>`;
+ if(!isPro())h+=`<div class="badge">Made with <a href="${esc(location.origin+location.pathname)}">Slotline</a>: free booking links</div>`;
+ $("#bk").innerHTML=h;
+ if(sel.time!=null){["#c-n","#c-p","#c-o"].forEach(id=>$(id).addEventListener("input",renderSend));renderSend()}
+}
+function renderSend(){
+ const n=$("#c-n").value.trim(),p=$("#c-p").value.trim(),o=$("#c-o").value.trim(),box=$("#send");
+ if(!n||!p){box.innerHTML=`<p class="small">Add your name and phone to send the request.</p>`;return}
+ const t=msg(n,p,o),dig=(cfg.p||"").replace(/[^\d]/g,"");let h="";
+ if(cfg.w&&dig)h+=`<a href="https://wa.me/${dig}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Send on WhatsApp</a>`;
+ if(dig)h+=`<a class="${cfg.w?"alt":""}" href="sms:+${dig}?&body=${encodeURIComponent(t)}">Send by text</a>`;
+ if(cfg.e)h+=`<a class="alt" href="mailto:${esc(cfg.e)}?subject=${encodeURIComponent("Booking request")}&body=${encodeURIComponent(t)}">Send by email</a>`;
+ h+=`<a class="alt" href="${ics()}" download="appointment.ics">Add to my calendar</a>`;
+ h+=`<p class="small">Your booking is confirmed once ${esc(cfg.n)} replies.${dig?" Number: "+esc(cfg.p):""}</p>`;
+ box.innerHTML=h;
+}
+$("#bk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.s!=null){sel.svc=+b.dataset.s;sel.time=null}
+ else if(b.dataset.d!=null){sel.day=dayList()[+b.dataset.d];sel.time=null}
+ else if(b.dataset.t!=null){sel.time=+b.dataset.t}
+ else return;renderBk()});
+
+/* ---------- builder ---------- */
+const link=()=>location.origin+location.pathname+"#b="+enc(cfg);
+let qr=null;
+function save(){try{localStorage.setItem("slotline-cfg",JSON.stringify(cfg))}catch(e){}}
+function renderSvcs(){
+ $("#svcs").innerHTML=cfg.s.map((s,i)=>`<div class="svc"><input data-i="${i}" data-f="0" value="${esc(s[0])}" aria-label="Service name"><input data-i="${i}" data-f="1" type="number" min="5" step="5" value="${esc(s[1])}" aria-label="Minutes"><input data-i="${i}" data-f="2" type="number" min="0" value="${esc(s[2])}" aria-label="Price"><button class="ghost" data-del="${i}" aria-label="Remove ${esc(s[0])}">✕</button></div>`).join("");
+ $("#svc-note").textContent=!isPro()&&cfg.s.length>3?"The Free plan shows your first 3 services. Pro shows them all.":"";
+}
+function renderHours(){
+ $("#hours").innerHTML=[1,2,3,4,5,6,0].map(d=>{const h=cfg.h[d];return `<div class="hours"><b>${DAYS[d]}</b><label style="margin:0;font-weight:400"><input type="checkbox" data-o="${d}" ${h?"checked":""} aria-label="Open ${DAYS[d]}"> Open</label><input type="time" data-h="${d}" data-x="0" value="${h?h[0]:"09:00"}" ${h?"":"disabled"} aria-label="${DAYS[d]} opens"><input type="time" data-h="${d}" data-x="1" value="${h?h[1]:"17:00"}" ${h?"":"disabled"} aria-label="${DAYS[d]} closes"></div>`}).join("");
+}
+function renderOut(){
+ const L=link();$("#link").value=L;
+ if(window.QRCode){$("#qr").innerHTML="";qr=new QRCode($("#qr"),{text:L,width:320,height:320,correctLevel:QRCode.CorrectLevel.L})}
+ const pro=isPro();
+ $("#lic-msg").innerHTML=cfg.lic?(pro?"Pro is on. Thanks!":"That code isn't valid."):`Don't have a code? <a href="#pricing">Get Pro</a>.`;
+ $("#pro-tag").textContent=pro?"PRO ON":"PRO";
+ $("#poster-btn").disabled=!pro;$("#c-rem").disabled=!pro;$("#c-reb").disabled=!pro;
+ const s0=(cfg.s[0]||["appointment"])[0];
+ $("#t-rem").value=pro?`Hi {name}, a reminder of your ${s0} at ${cfg.n} tomorrow at {time}. Reply YES to confirm or tap here to change it: ${L}`:"Upgrade to Pro to unlock reminder templates.";
+ $("#t-reb").value=pro?`Hi {name}, it's been a few weeks since your last visit to ${cfg.n}. Grab your next spot in 30 seconds: ${L}`:"Upgrade to Pro to unlock rebooking templates.";
+}
+function fill(){
+ $("#f-n").value=cfg.n;$("#f-k").value=cfg.k;$("#f-c").value=cfg.c;$("#f-a").value=cfg.a;$("#f-p").value=cfg.p;$("#f-e").value=cfg.e;$("#f-w").checked=!!cfg.w;
+ $("#f-i").value=cfg.i;$("#f-d").value=cfg.d;$("#f-m").value=cfg.m;$("#f-col").value=cfg.col||"#101418";$("#f-lic").value=cfg.lic||"";
+}
+function all(){save();renderOut();renderBk()}
+if(!fromHash){
+ fill();renderSvcs();renderHours();
+ const map={"#f-n":"n","#f-k":"k","#f-c":"c","#f-a":"a","#f-p":"p","#f-e":"e","#f-i":"i","#f-d":"d","#f-m":"m","#f-col":"col","#f-lic":"lic"};
+ for(const[id,k]of Object.entries(map))$(id).addEventListener("input",e=>{cfg[k]=["i","d"].includes(k)?+e.target.value:e.target.value;if(k==="lic")renderSvcs();all()});
+ $("#f-w").addEventListener("change",e=>{cfg.w=e.target.checked;all()});
+ $("#svcs").addEventListener("input",e=>{const t=e.target;if(t.dataset.i==null)return;cfg.s[+t.dataset.i][+t.dataset.f]=t.dataset.f==="0"?t.value:(t.value===""?"":+t.value);all()});
+ $("#svcs").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;cfg.s.splice(+b.dataset.del,1);renderSvcs();all()});
+ $("#add-svc").addEventListener("click",()=>{cfg.s.push(["New service",30,""]);renderSvcs();all();const ins=$("#svcs").querySelectorAll('[data-f="0"]');ins[ins.length-1].focus();ins[ins.length-1].select()});
+ $("#hours").addEventListener("change",e=>{const t=e.target;if(t.dataset.o!=null){const d=+t.dataset.o;cfg.h[d]=t.checked?["09:00","17:00"]:null;renderHours()}else if(t.dataset.h!=null){cfg.h[+t.dataset.h][+t.dataset.x]=t.value}sel.day=null;sel.time=null;all()});
+ const copy=async(txt,btn)=>{try{await navigator.clipboard.writeText(txt);const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1500)}catch(e){btn.textContent="Select and copy manually"}};
+ $("#copy").addEventListener("click",e=>{$("#link").select();copy($("#link").value,e.currentTarget)});
+ $("#c-rem").addEventListener("click",e=>copy($("#t-rem").value,e.currentTarget));
+ $("#c-reb").addEventListener("click",e=>copy($("#t-reb").value,e.currentTarget));
+ $("#open-btn").addEventListener("click",()=>{window.open(link(),"_blank")||(location.href=link())});
+ $("#poster-btn").addEventListener("click",()=>{$("#p-n").textContent=cfg.n;$("#p-u").textContent=cfg.n+" · "+(cfg.p||"");$("#qr2").innerHTML="";if(window.QRCode)new QRCode($("#qr2"),{text:link(),width:640,height:640,correctLevel:QRCode.CorrectLevel.L});try{window.print()}catch(e){}});
+ document.querySelectorAll(".pay").forEach(a=>{const u=PAY[a.dataset.k];if(u)a.href=u;else a.addEventListener("click",e=>{e.preventDefault();$("#pay-note").textContent="Checkout is being set up. Reply to the email you got from us and we'll get you started today."})});
+}
+all();
+window.addEventListener("hashchange",()=>location.reload());
+}
+</script>
+</body>
+</html>
