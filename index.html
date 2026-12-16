@@ -16,14 +16,22 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px}
 h3{margin:0 0 6px;font-size:18px}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line)}
+header{position:absolute;top:0;left:0;right:0;z-index:5}
+header .logo{color:#fff}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .logo{font-weight:800;font-size:20px;display:flex;gap:8px;align-items:center}
 .logo i{width:26px;height:26px;border-radius:7px;background:var(--y);display:inline-block;position:relative}
 .logo i::after{content:"";position:absolute;inset:7px 5px;border-top:3px solid #101418;border-bottom:3px solid #101418}
-nav a{margin-left:18px;text-decoration:none;font-weight:600;color:var(--mut)}
-.hero{padding:44px 0 28px}
-.hero p{max-width:640px;color:var(--mut);font-size:18px;margin:0}
+nav a{margin-left:18px;text-decoration:none;font-weight:600;color:#c9d2db}nav a:hover{color:#fff}
+.hero{position:relative;background:#0b0f14;color:#fff;min-height:clamp(560px,88vh,780px);overflow:hidden;margin-bottom:40px}
+#hero-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}#hero-gl.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,20,.92) 0%,rgba(11,15,20,.8) 45%,rgba(11,15,20,0) 72%);pointer-events:none}
+.hero-in{position:relative;z-index:2;padding-top:clamp(104px,16vh,150px)}
+.hero h1{color:#fff;font-size:clamp(40px,6.2vw,72px);line-height:1.02;max-width:13ch;margin-bottom:18px}
+.hero p{max-width:560px;color:#b9c3cd;font-size:18px;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.cta .btn{display:inline-block}
+.btn.y{background:var(--y);color:#101418}.btn.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.line:hover{border-color:#fff}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;padding-bottom:48px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border-radius:16px;padding:20px}
@@ -117,11 +125,12 @@ header{animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
 .hero h1 .w>span{display:inline-block;transform:translateY(110%);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .15s)}
 @keyframes rise{to{transform:none}}
-.hero p{animation:fade .8s ease .7s both}
+.hero p,.cta{animation:fade .8s ease .7s both}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
 /* phone: arrives, then tilts with the pointer */
 .phone{animation:phoneIn 1s cubic-bezier(.2,.8,.2,1) .35s both;transition:transform .25s ease-out;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 @keyframes phoneIn{from{opacity:0;transform:perspective(1200px) translateY(60px) rotateX(18deg)}}
+@media(max-width:700px){@keyframes phoneIn{from{opacity:0;transform:translateY(40px)}}}
 .booking-only .phone{animation:none;transform:none}
 /* booking steps slide in as they unlock */
 .st.new{animation:stepIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -143,10 +152,14 @@ button,.btn{transition:transform .12s,background .2s}button:active:not(:disabled
 
 <main>
 <div class="builder">
- <div class="wrap hero">
-  <h1 id="hero-h">Your booking link, ready in two minutes</h1>
-  <p>Clients pick a service and a free time, then send you the request on WhatsApp, by text or by email. There's no app to install and no fee on any booking. Built for barbers, stylists, nail techs, dentists and anyone who works by appointment.</p>
- </div>
+ <section class="hero">
+  <canvas id="hero-gl" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+   <h1 id="hero-h">Your booking link, ready in two minutes</h1>
+   <p>Clients pick a service and a free time, then send you the request on WhatsApp, by text or by email. There's no app to install and no fee on any booking. Built for barbers, stylists, nail techs, dentists and anyone who works by appointment.</p>
+   <div class="cta"><a class="btn y" href="#build">Make your free link</a><a class="btn line" href="#pricing">See pricing</a></div>
+  </div>
+ </section>
  <div class="wrap grid" id="build">
   <div class="panel">
    <p class="small">Filled in with a sample shop. Replace it with your own details.</p>
@@ -243,6 +256,7 @@ button,.btn{transition:transform .12s,background .2s}button:active:not(:disabled
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/TextPlugin.min.js"></script>
+<script type="module" src="vendor/scene.min.js"></script>
 <script>
 {
 /* ---- Seller settings: paste your Stripe Payment Links here ---- */

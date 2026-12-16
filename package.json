@@ -4,12 +4,16 @@
   "private": true,
   "description": "Booking links for barbers, salons, dentists and other appointment businesses.",
   "scripts": {
-    "build": "node scripts/copy-vendor.js",
+    "build": "node scripts/copy-vendor.js && esbuild src/scene.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=vendor/scene.min.js",
     "postinstall": "node scripts/copy-vendor.js"
   },
   "dependencies": {
     "@fontsource/manrope": "5.3.2",
     "gsap": "3.15.1",
-    "qrcode-generator": "2.0.4"
+    "qrcode-generator": "2.0.4",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }
