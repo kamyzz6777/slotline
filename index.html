@@ -83,6 +83,16 @@ section.band{border-top:1px solid var(--line);padding:44px 0}
 .bub.out{justify-self:end;background:#d9fdd3}
 :root[data-theme=dark] .bub{background:#202c33}:root[data-theme=dark] .bub.out{background:#005c4b}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bub{background:#202c33}:root:not([data-theme=light]) .bub.out{background:#005c4b}}
 .chat-note{margin:0;text-align:center}
+.bub.typing{display:none;padding:12px 14px;width:max-content}
+.bub.typing i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:currentColor;opacity:.4;animation:dot 1s infinite}
+.bub.typing i:nth-child(2){animation-delay:.15s}.bub.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:1;transform:translateY(-3px)}}
+.tick{color:#8696a0;letter-spacing:-3px;margin-left:2px}.tick.read{color:#53bdeb}
+.bill{display:inline-flex;background:var(--card);border-radius:999px;padding:3px;align-self:start}
+.bill button{background:transparent;color:var(--mut);min-height:36px;padding:6px 14px;border-radius:999px;font-size:14px}
+.bill button.on{background:var(--ink);color:var(--bg)}
+.price b{font-weight:800;font-variant-numeric:tabular-nums}
+.tap{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,216,74,.55);border:2px solid #101418;pointer-events:none;z-index:5;opacity:0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .steps div{background:var(--card);border-radius:14px;padding:18px}
 .steps b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:#101418;margin-bottom:8px}
@@ -191,7 +201,7 @@ button,.btn{transition:transform .12s,background .2s}button:active:not(:disabled
 
   <div>
    <div class="phone"><div class="bk" id="bk"></div></div>
-   <p class="small" style="text-align:center">Live preview: what your clients see</p>
+   <p class="small" style="text-align:center" id="pv-cap">Live preview: what your clients see</p>
   </div>
  </div>
 </div>
@@ -204,9 +214,10 @@ button,.btn{transition:transform .12s,background .2s}button:active:not(:disabled
    <p>You reply "confirmed" and that's it. Their phone can also save the appointment to their calendar.</p>
   </div>
   <div class="chat" aria-label="Example WhatsApp booking message">
-   <div class="chat-top"><b>Alex Rivera</b><span>+1 555 010 4471</span></div>
+   <div class="chat-top"><b>Alex Rivera</b><span id="chat-st">+1 555 010 4471</span></div>
+   <div class="bub in typing" aria-hidden="true"><i></i><i></i><i></i></div>
    <div class="bub in">Hi Sample Cuts Barbershop, I'd like to book: Skin fade on Friday, December 18 at 2:30 PM.<br>Name: Alex Rivera<br>Phone: +1 555 010 4471<br>Note: first time, saw you on Instagram<time>11:42</time></div>
-   <div class="bub out">Confirmed, see you Friday at 2:30<time>11:44</time></div>
+   <div class="bub out">Confirmed, see you Friday at 2:30<time>11:44 <span class="tick">&#10003;&#10003;</span></time></div>
    <p class="small chat-note">Sample message</p>
   </div>
  </div>
@@ -217,7 +228,7 @@ button,.btn{transition:transform .12s,background .2s}button:active:not(:disabled
  <p style="margin:0 0 18px;max-width:60ch">Every plan is free of booking fees, so you keep the full price of every appointment.</p>
  <div class="plans">
   <div class="plan"><h3>Free</h3><div class="price">$0</div><ul><li>Booking link and QR code</li><li>Up to 3 services</li><li>WhatsApp, text and email requests</li><li>Small "Made with Slotline" footer</li></ul><a href="#build" class="btn ghost">Start free</a></div>
-  <div class="plan hl"><h3>Pro</h3><div class="price">$12<span>/month</span></div><div class="small">or $99 a year (save $45)</div><ul><li>Unlimited services</li><li>Your brand colour, no Slotline footer</li><li>Printable QR poster for your counter</li><li>Reminder and rebooking text templates</li></ul><a class="pay btn" data-k="month" href="#pricing">Get Pro monthly</a><a class="pay btn ghost" data-k="year" href="#pricing">Get Pro yearly</a></div>
+  <div class="plan hl"><h3>Pro</h3><div class="bill" role="group" aria-label="Billing period"><button type="button" class="on" data-b="month" aria-pressed="true">Monthly</button><button type="button" data-b="year" aria-pressed="false">Yearly</button></div><div class="price">$<b id="pro-n">12</b><span id="pro-u">/month</span></div><div class="small" id="pro-sub">Switch to yearly and pay $99, saving $45</div><ul><li>Unlimited services</li><li>Your brand colour, no Slotline footer</li><li>Printable QR poster for your counter</li><li>Reminder and rebooking text templates</li></ul><a class="pay btn" id="pro-btn" data-k="month" href="#pricing">Get Pro monthly</a></div>
   <div class="plan"><h3>Done for you</h3><div class="price">$49<span> once</span></div><ul><li>We set up everything for you</li><li>Services, prices and hours entered</li><li>Print-ready QR poster</li><li>Includes 3 months of Pro</li></ul><a class="pay btn ghost" data-k="setup" href="#pricing">Book setup</a></div>
  </div>
  <p class="small" id="pay-note"></p>
@@ -228,6 +239,9 @@ button,.btn{transition:transform .12s,background .2s}button:active:not(:disabled
 <div id="poster"><h1 id="p-n"></h1><p style="font-size:22px">Scan to book your appointment</p><div id="qr2"></div><p id="p-u" style="font-size:14px"></p></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/TextPlugin.min.js"></script>
 <script>
 {
 /* ---- Seller settings: paste your Stripe Payment Links here ---- */
@@ -236,6 +250,7 @@ const SALT="slotline-2026";
 const CONTACT="random.horros@gmail.com";
 
 const $=s=>document.querySelector(s);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,G=window.gsap;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const hash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().padStart(4,"0").slice(-4)};
@@ -353,13 +368,88 @@ if(!fromHash){
  $("#open-btn").addEventListener("click",()=>{window.open(link(),"_blank")||(location.href=link())});
  $("#poster-btn").addEventListener("click",()=>{$("#p-n").textContent=cfg.n;$("#p-u").textContent=cfg.n+(cfg.p?", "+cfg.p:"");$("#qr2").innerHTML="";if(window.QRCode)new QRCode($("#qr2"),{text:link(),width:640,height:640,correctLevel:QRCode.CorrectLevel.L});try{window.print()}catch(e){}});
  const PLAN={month:"Slotline Pro monthly ($12/month)",year:"Slotline Pro yearly ($99/year)",setup:"Slotline Done-for-you setup ($49)"};
-document.querySelectorAll(".pay").forEach(a=>{const u=PAY[a.dataset.k];if(u){a.href=u;a.target="_blank";a.rel="noopener"}else{a.href="mailto:"+CONTACT+"?subject="+encodeURIComponent("I'd like "+PLAN[a.dataset.k])+"&body="+encodeURIComponent("Hi Kamran,\n\nI'd like "+PLAN[a.dataset.k]+".\n\nBusiness name:\nPhone:\n");a.addEventListener("click",()=>{$("#pay-note").textContent="Your email app should open now. If it doesn't, email "+CONTACT+" and you'll be set up today."})}});
+const setPay=a=>{const u=PAY[a.dataset.k];if(u){a.href=u;a.target="_blank";a.rel="noopener"}else{a.href="mailto:"+CONTACT+"?subject="+encodeURIComponent("I'd like "+PLAN[a.dataset.k])+"&body="+encodeURIComponent("Hi Kamran,\n\nI'd like "+PLAN[a.dataset.k]+".\n\nBusiness name:\nPhone:\n")}};
+ document.querySelectorAll(".pay").forEach(a=>{setPay(a);if(!PAY[a.dataset.k])a.addEventListener("click",()=>{if(!PAY[a.dataset.k])$("#pay-note").textContent="Your email app should open now. If it doesn't, email "+CONTACT+" and you'll be set up today."})});
+ /* monthly / yearly switch */
+ const proN=$("#pro-n");
+ document.querySelectorAll(".bill button").forEach(b=>b.addEventListener("click",()=>{
+  const y=b.dataset.b==="year";
+  document.querySelectorAll(".bill button").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+  const to=y?99:12;
+  if(G&&!reduce){const o={v:+proN.textContent};G.to(o,{v:to,duration:.6,ease:"power2.out",onUpdate:()=>proN.textContent=Math.round(o.v)});G.fromTo("#pro-u",{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:.35})}else proN.textContent=to;
+  $("#pro-u").textContent=y?"/year":"/month";
+  $("#pro-sub").textContent=y?"Works out at $8.25 a month":"Switch to yearly and pay $99, saving $45";
+  const pb=$("#pro-btn");pb.dataset.k=y?"year":"month";pb.textContent=y?"Get Pro yearly":"Get Pro monthly";setPay(pb);
+ }));
 }
 /* effects */
 const hh=$("#hero-h");if(hh){let i=0;const wrap=n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement("span");w.className="w";const s=document.createElement("span");s.style.setProperty("--i",i++);s.textContent=t;w.append(s);f.append(w)});n.replaceWith(f)}else[...n.childNodes].forEach(wrap)};[...hh.childNodes].forEach(wrap)}
 
 const ph=$(".phone"),fine=matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
-if(ph&&fine&&!fromHash){document.addEventListener("pointermove",e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;ph.style.setProperty("--ry",(x*10).toFixed(2)+"deg");ph.style.setProperty("--rx",(-y*8).toFixed(2)+"deg")})}
+if(ph&&fine&&!fromHash){document.addEventListener("pointermove",e=>{if(demoOn)return;const r=ph.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;ph.style.setProperty("--ry",(x*10).toFixed(2)+"deg");ph.style.setProperty("--rx",(-y*8).toFixed(2)+"deg")})}
+
+/* ---- GSAP: chat plays out when it scrolls into view ---- */
+if(G&&window.ScrollTrigger&&!reduce&&$(".chat")){
+ G.registerPlugin(ScrollTrigger);
+ const inB=$(".chat .bub.in:not(.typing)"),outB=$(".chat .bub.out"),typ=$(".chat .typing"),st=$("#chat-st"),num=st.textContent,tick=$(".tick");
+ G.set([inB,outB],{autoAlpha:0,scale:.85});G.set(inB,{transformOrigin:"0% 100%"});G.set(outB,{transformOrigin:"100% 100%"});
+ const tl=G.timeline({paused:true});
+ tl.call(()=>{typ.style.display="block";st.textContent="typing\u2026"})
+   .fromTo(typ,{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.25})
+   .to({}, {duration:1.3})
+   .call(()=>{typ.style.display="none";st.textContent=num})
+   .to(inB,{autoAlpha:1,scale:1,duration:.45,ease:"back.out(1.7)"})
+   .to({}, {duration:.9})
+   .to(outB,{autoAlpha:1,scale:1,duration:.45,ease:"back.out(1.7)"})
+   .call(()=>tick.classList.add("read"),null,"+=.6");
+ ScrollTrigger.create({trigger:".chat",start:"top 80%",once:true,onEnter:()=>tl.play()});
+}
+
+/* ---- GSAP: the phone plays a sample booking until the visitor touches anything ---- */
+var demoOn=false;
+if(G&&window.TextPlugin&&!reduce&&!fromHash&&ph){
+ G.registerPlugin(TextPlugin);
+ const tap=document.createElement("div");tap.className="tap";ph.append(tap);
+ const cap=$("#pv-cap"),capTxt=cap.textContent;
+ const wait=t=>new Promise(r=>G.delayedCall(t,r));
+ const tween=(t,v)=>new Promise(r=>G.to(t,{...v,onComplete:r}));
+ const stop=e=>{if(!e.isTrusted||!demoOn)return;demoOn=false;G.killTweensOf(tap);G.to(tap,{autoAlpha:0,duration:.2});cap.textContent=capTxt;
+  ["pointerdown","keydown"].forEach(t=>removeEventListener(t,stop,true))};
+ const go=async(q,click=true)=>{
+  if(!demoOn)throw 0;const el=$(q);if(!el)throw 0;
+  const r=el.getBoundingClientRect(),pr=ph.getBoundingClientRect();
+  await tween(tap,{x:r.left-pr.left+Math.min(r.width/2,60),y:r.top-pr.top+r.height/2,autoAlpha:1,duration:.6,ease:"power2.inOut"});
+  if(!demoOn)throw 0;
+  await tween(tap,{scale:.7,duration:.12,yoyo:true,repeat:1});
+  if(!demoOn)throw 0;
+  if(click)el.click();
+ };
+ const type=async(q,txt)=>{
+  await go(q,false);const el=$(q);el.focus({preventScroll:true});
+  const o={n:0};await tween(o,{n:txt.length,duration:txt.length*.07,ease:"none",onUpdate:()=>{if(!demoOn)return;el.value=txt.slice(0,Math.round(o.n));el.dispatchEvent(new Event("input"))}});
+  if(!demoOn)throw 0;el.blur();
+ };
+ const reset=()=>{sel.svc=null;sel.day=null;sel.time=null;shown=new Set();grids=new Set();renderBk()};
+ const loop=async()=>{
+  try{
+   while(demoOn){
+    await wait(1.2);
+    await go('#bk [data-s="1"]');await wait(.5);
+    await go('#bk [data-d="1"]');await wait(.6);
+    await go('#bk .times button:nth-child(4)');await wait(.5);
+    await type("#c-n","Alex Rivera");
+    await type("#c-p","555 010 4471");await wait(.4);
+    await go("#send a",false);
+    await tween(tap,{autoAlpha:0,duration:.3});
+    await wait(2.6);if(!demoOn)break;
+    reset();
+   }
+  }catch(e){}
+ };
+ const start=()=>{if(demoOn)return;demoOn=true;cap.textContent="Playing a sample booking. Tap anything to try it yourself.";
+  ["pointerdown","keydown"].forEach(t=>addEventListener(t,stop,true));loop()};
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();start()}},{threshold:.5}).observe(ph);
+}
 all();
 window.addEventListener("hashchange",()=>{if(/^#b=/.test(location.hash)||document.body.classList.contains("booking-only"))location.reload()});
 }
